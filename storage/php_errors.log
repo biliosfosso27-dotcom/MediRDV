@@ -1,0 +1,52 @@
+[04-Jun-2026 12:39:52 Africa/Douala] [CSRF] session_id=99ujt7oechh0l4bga7rs4c8f7j | expected=7e5c75a5... | received=7e5c75a5... | match=YES
+[04-Jun-2026 13:27:18 Africa/Douala] [CSRF] session_id=km4gthoh7mpvk41e440b0vo2m9 | expected=b85a4e77... | received=b85a4e77... | match=YES
+[04-Jun-2026 14:45:58 Africa/Douala] [CSRF] session_id=4ivlfcjae8chutl6puijq58o1l | expected=e9a13ba1... | received=e9a13ba1... | match=YES
+[04-Jun-2026 15:36:52 Africa/Douala] [CSRF] session_id=n8bpb812ld9q91i91ol9ajj4u2 | expected=87bec597... | received=87bec597... | match=YES
+[04-Jun-2026 16:19:55 Africa/Douala] [CSRF] session_id=6ovge9899r4s7fke1tgb5hv98d | expected=5db52fe4... | received=5db52fe4... | match=YES
+[04-Jun-2026 17:02:57 Africa/Douala] [CSRF] session_id=eakdppt02vdm7ksovohfna8c7g | expected=244a10d8... | received=244a10d8... | match=YES
+[04-Jun-2026 17:06:45 Africa/Douala] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY093]: Invalid parameter number in C:\wamp64\www\rdv-medical\app\models\Medecin.php:111
+Stack trace:
+#0 C:\wamp64\www\rdv-medical\app\models\Medecin.php(111): PDOStatement->execute(Array)
+#1 C:\wamp64\www\rdv-medical\app\controllers\PatientController.php(50): Medecin->search(Array)
+#2 C:\wamp64\www\rdv-medical\index.php(176): PatientController->recherche()
+#3 {main}
+  thrown in C:\wamp64\www\rdv-medical\app\models\Medecin.php on line 111
+[04-Jun-2026 17:06:57 Africa/Douala] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY093]: Invalid parameter number in C:\wamp64\www\rdv-medical\app\models\Medecin.php:111
+Stack trace:
+#0 C:\wamp64\www\rdv-medical\app\models\Medecin.php(111): PDOStatement->execute(Array)
+#1 C:\wamp64\www\rdv-medical\app\controllers\PatientController.php(50): Medecin->search(Array)
+#2 C:\wamp64\www\rdv-medical\index.php(176): PatientController->recherche()
+#3 {main}
+  thrown in C:\wamp64\www\rdv-medical\app\models\Medecin.php on line 111
+[04-Jun-2026 17:06:59 Africa/Douala] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY093]: Invalid parameter number in C:\wamp64\www\rdv-medical\app\models\Medecin.php:111
+Stack trace:
+#0 C:\wamp64\www\rdv-medical\app\models\Medecin.php(111): PDOStatement->execute(Array)
+#1 C:\wamp64\www\rdv-medical\app\controllers\PatientController.php(50): Medecin->search(Array)
+#2 C:\wamp64\www\rdv-medical\index.php(176): PatientController->recherche()
+#3 {main}
+  thrown in C:\wamp64\www\rdv-medical\app\models\Medecin.php on line 111
+[04-Jun-2026 17:07:06 Africa/Douala] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY093]: Invalid parameter number in C:\wamp64\www\rdv-medical\app\models\Medecin.php:111
+Stack trace:
+#0 C:\wamp64\www\rdv-medical\app\models\Medecin.php(111): PDOStatement->execute(Array)
+#1 C:\wamp64\www\rdv-medical\app\controllers\PatientController.php(50): Medecin->search(Array)
+#2 C:\wamp64\www\rdv-medical\index.php(176): PatientController->recherche()
+#3 {main}
+  thrown in C:\wamp64\www\rdv-medical\app\models\Medecin.php on line 111
+[04-Jun-2026 17:11:12 Africa/Douala] [CSRF] session_id=5q95a0uh6c6jj4jl63bekualk5 | expected=e1b84e7d... | received=e1b84e7d... | match=YES
+[04-Jun-2026 17:12:43 Africa/Douala] [CSRF] session_id=9l1ts0a5gol6psfrfg81enrqdp | expected=75ea6445... | received=75ea6445... | match=YES
+[04-Jun-2026 17:19:56 Africa/Douala] [CSRF] session_id=m48bks3sj79jevroj3dno5kfge | expected=30f23245... | received=30f23245... | match=YES
+[04-Jun-2026 17:33:52 Africa/Douala] [CSRF] session_id=vcj07k8upp8smmcdlgmgjc89kv | expected=66e22405... | received=66e22405... | match=YES
+[04-Jun-2026 17:34:05 Africa/Douala] [CSRF] session_id=vcj07k8upp8smmcdlgmgjc89kv | expected=66e22405... | received=66e22405... | match=YES
+[04-Jun-2026 17:34:43 Africa/Douala] [CSRF] session_id=c3ujuo8d82bd26ass8gt0sjsca | expected=71a053c8... | received=71a053c8... | match=YES
+[04-Jun-2026 17:50:15 Africa/Douala] [CSRF] session_id=c3ujuo8d82bd26ass8gt0sjsca | expected=71a053c8... | received=71a053c8... | match=YES
+[04-Jun-2026 17:50:15 Africa/Douala] [LOGIN_DEBUG] email_recu="marie.djiofack@rdvmedical.cm" | user_found=oui | role=medecin | pwd_ok=OUI
+[05-Jun-2026 10:31:47 Africa/Douala] [CSRF] session_id=ej2tsfc959ho641tg1b70sdb2b | expected=4a97f8a4... | received=4a97f8a4... | match=YES
+[05-Jun-2026 10:31:47 Africa/Douala] [LOGIN_DEBUG] email_recu="paul.biya@patient.cm" | user_found=oui | role=patient | pwd_ok=OUI
+[05-Jun-2026 18:38:18 Africa/Douala] [CSRF] session_id=jef2q2hkvckeuie2p39jjdh05t | expected=be99c8a7... | received=be99c8a7... | match=YES
+[05-Jun-2026 18:38:18 Africa/Douala] [LOGIN_DEBUG] email_recu="paul.biya@patient.cm" | user_found=oui | role=patient | pwd_ok=OUI
+[05-Jun-2026 18:39:31 Africa/Douala] [CSRF] session_id=kv04ffa8cg984os873sabffaeq | expected=f3cc44d0... | received=f3cc44d0... | match=YES
+[05-Jun-2026 18:39:32 Africa/Douala] [LOGIN_DEBUG] email_recu="marie.djiofack@rdvmedical.cm" | user_found=oui | role=medecin | pwd_ok=NON
+[05-Jun-2026 18:39:56 Africa/Douala] [CSRF] session_id=kv04ffa8cg984os873sabffaeq | expected=f3cc44d0... | received=f3cc44d0... | match=YES
+[05-Jun-2026 18:39:56 Africa/Douala] [LOGIN_DEBUG] email_recu="marie.djiofack@rdvmedical.cm" | user_found=oui | role=medecin | pwd_ok=OUI
+[05-Jun-2026 18:42:20 Africa/Douala] [CSRF] session_id=gjk0qkn2get1bh194p9t27j20q | expected=352e8729... | received=352e8729... | match=YES
+[05-Jun-2026 18:42:20 Africa/Douala] [LOGIN_DEBUG] email_recu="paul.biya@patient.cm" | user_found=oui | role=patient | pwd_ok=OUI

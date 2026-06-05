@@ -1,0 +1,402 @@
+/* ============================================================
+   MediRDV — medecin.css
+   Module médecin : dashboard, agenda, disponibilités, consultation, profil
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  body.role-medecin { overflow-x: hidden; }
+}
+
+/* ================================================================
+   COMMUNS
+   ================================================================ */
+.back-link        { display:inline-flex;align-items:center;gap:6px;color:var(--muted);
+                    font-size:14px;font-weight:500;margin-bottom:20px;transition:.15s; }
+.back-link:hover  { color:var(--primary); }
+.med-section      { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);padding:22px;box-shadow:var(--shadow-sm); }
+.med-section-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:18px; }
+.med-section-head h2 { margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px; }
+.link-all         { font-size:14px;color:var(--primary);font-weight:600; }
+.empty-state      { text-align:center;padding:40px 20px; }
+.es-icon          { font-size:36px;margin-bottom:12px; }
+.empty-state p    { color:var(--muted);margin:0 0 16px; }
+.empty-text       { color:var(--muted);font-size:14px; }
+
+/* ================================================================
+   DASHBOARD  (/medecin/dashboard)
+   ================================================================ */
+.med-wrap         { max-width:1200px;margin:0 auto;padding:32px 40px 60px; }
+
+.med-header       { display:flex;align-items:flex-start;justify-content:space-between;
+                    margin-bottom:28px;flex-wrap:wrap;gap:16px; }
+.med-greeting     { margin:0;color:var(--muted);font-size:14px; }
+.med-name         { font-size:28px;font-weight:500;margin:4px 0 4px; }
+.med-today        { color:var(--muted);font-size:14px;margin:0; }
+.med-header-actions { display:flex;gap:10px;flex-wrap:wrap; }
+
+/* Stat cards */
+.med-stats        { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px; }
+.mstat-card       { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);padding:18px;box-shadow:var(--shadow-sm);
+                    display:flex;flex-direction:column;gap:6px; }
+.mstat-icon       { width:38px;height:38px;border-radius:11px;
+                    display:flex;align-items:center;justify-content:center; }
+.msi-green  { background:var(--primary-light);color:var(--primary); }
+.msi-blue   { background:var(--secondary-light);color:var(--secondary); }
+.msi-purple { background:#F3EAF7;color:#6B3FA0; }
+.msi-orange { background:#FFF1E2;color:var(--warning); }
+.mstat-val        { font-size:28px;font-weight:700;color:var(--ink); }
+.mstat-lbl        { font-size:13px;color:var(--muted); }
+
+/* Deux colonnes */
+.med-cols         { display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start; }
+.med-main         { display:flex;flex-direction:column;gap:18px; }
+.med-side         { display:flex;flex-direction:column;gap:18px; }
+
+/* Prochain RDV */
+.next-consult-card { background:linear-gradient(135deg,var(--primary-deep),var(--primary));
+                     color:#fff;border-radius:var(--radius-xl);padding:20px; }
+.ncc-label        { font-size:11.5px;font-weight:700;text-transform:uppercase;
+                    letter-spacing:.1em;opacity:.7;margin-bottom:12px; }
+.ncc-body         { display:flex;align-items:center;gap:16px; }
+.ncc-avatar       { width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);
+                    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+                    font-weight:700;font-size:18px;overflow:hidden; }
+.ncc-avatar img   { width:100%;height:100%;object-fit:cover; }
+.ncc-info         { flex:1;min-width:0; }
+.ncc-name         { font-weight:700;font-size:17px;margin-bottom:4px; }
+.ncc-time         { display:flex;align-items:center;gap:5px;font-size:13.5px;opacity:.85; }
+.ncc-motif        { font-size:13px;opacity:.75;font-style:italic;margin-top:4px;
+                    overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.ncc-body .btn    { background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);
+                    flex-shrink:0; }
+.ncc-body .btn:hover { background:rgba(255,255,255,.3); }
+
+/* Timeline du jour */
+.day-timeline     { display:flex;flex-direction:column;gap:0; }
+.tl-item          { display:grid;grid-template-columns:50px 20px 1fr;gap:0 14px;
+                    padding-bottom:20px;position:relative; }
+.tl-item::before  { content:'';position:absolute;left:62px;top:20px;
+                    bottom:0;width:2px;background:var(--border); }
+.tl-item:last-child::before { display:none; }
+.tl-time          { font-size:13px;font-weight:700;color:var(--muted);padding-top:2px;
+                    text-align:right; }
+.tl-dot           { width:18px;height:18px;border-radius:50%;border:2px solid var(--border);
+                    background:#fff;margin-top:2px;flex-shrink:0; }
+.tl-dot-green     { background:var(--primary);border-color:var(--primary); }
+.tl-dot-red       { background:var(--danger);border-color:var(--danger); }
+.tl-card          { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-md);padding:14px 16px;
+                    box-shadow:var(--shadow-sm); }
+.tl-past .tl-card { opacity:.6; }
+.tlc-top          { display:flex;align-items:center;justify-content:space-between;
+                    gap:8px;margin-bottom:4px;flex-wrap:wrap; }
+.tlc-patient      { font-weight:600;font-size:15px; }
+.tlc-motif        { font-size:13px;color:var(--muted);margin-bottom:8px; }
+.tlc-actions      { display:flex;align-items:center;justify-content:space-between;margin-top:8px; }
+.tlc-dur          { font-size:12.5px;color:var(--muted); }
+
+/* Alertes */
+.alert-section    { border-color:#FCEBEB; }
+.alert-section .med-section-head h2 { color:var(--warning); }
+.alert-item       { padding:10px 0;border-bottom:1px solid var(--border); }
+.alert-item:last-child { border-bottom:none; }
+.ai-patient       { font-weight:600;font-size:14px; }
+.ai-date          { font-size:12.5px;color:var(--muted);margin-top:2px; }
+
+/* Barres de stats semaine */
+.week-bars        { display:flex;flex-direction:column;gap:14px; }
+.wb-item          { display:flex;flex-direction:column;gap:6px; }
+.wb-label         { font-size:13px;color:var(--muted);font-weight:500; }
+.wb-bar           { height:6px;background:var(--border);border-radius:99px;overflow:hidden; }
+.wb-fill          { height:100%;border-radius:99px;transition:.4s; }
+.wb-fill-green    { background:var(--primary); }
+.wb-fill-red      { background:var(--danger); }
+.wb-fill-blue     { background:var(--secondary); }
+.wb-val           { font-size:13px;font-weight:700;color:var(--ink); }
+
+/* Raccourcis */
+.quick-links      { display:flex;flex-direction:column;gap:4px; }
+.ql-item          { display:flex;align-items:center;gap:12px;padding:12px 14px;
+                    border-radius:var(--radius-md);font-weight:500;font-size:14.5px;
+                    color:var(--ink);transition:.15s; }
+.ql-item:hover    { background:var(--primary-light);color:var(--primary); }
+.ql-item svg      { color:var(--muted);flex-shrink:0; }
+
+/* ================================================================
+   AGENDA  (/medecin/agenda)
+   ================================================================ */
+.agenda-wrap      { max-width:1200px;margin:0 auto;padding:28px 40px 60px; }
+.agenda-header    { display:flex;align-items:center;justify-content:space-between;
+                    margin-bottom:16px;flex-wrap:wrap;gap:12px; }
+.agenda-header h1 { font-size:28px;font-weight:500;margin:0 0 4px; }
+.agenda-header p  { color:var(--muted);margin:0;font-size:14.5px; }
+.agenda-actions   { display:flex;gap:10px; }
+
+.cal-legend       { display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+                    margin-bottom:16px;padding:12px 16px;background:var(--surface);
+                    border:1px solid var(--border);border-radius:var(--radius-md); }
+.cleg-item        { display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted); }
+.cleg-dot         { width:10px;height:10px;border-radius:50%; }
+
+.cal-container    { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);padding:20px;box-shadow:var(--shadow-sm); }
+#calendar         { min-height:600px; }
+
+/* FullCalendar overrides */
+.fc .fc-toolbar-title         { font-size:18px;font-weight:600; }
+.fc .fc-button-primary        { background:var(--primary);border-color:var(--primary); }
+.fc .fc-button-primary:hover  { background:var(--primary-deeper);border-color:var(--primary-deeper); }
+.fc .fc-button-primary:not(:disabled):active,
+.fc .fc-button-primary:not(:disabled).fc-button-active
+                               { background:var(--primary-deep);border-color:var(--primary-deep); }
+.fc .fc-event                 { cursor:pointer;border-radius:6px;border:none;padding:2px 6px;font-size:12.5px; }
+.fc .fc-daygrid-day.fc-day-today,
+.fc .fc-timegrid-col.fc-day-today { background:var(--primary-light); }
+
+/* Popup */
+.cal-modal        { max-width:420px; }
+.cal-modal-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:18px; }
+.cal-modal-header h3 { margin:0;font-size:20px; }
+.modal-close      { color:var(--muted);padding:4px;border-radius:8px;transition:.15s; }
+.modal-close:hover { background:#f1f4f2;color:var(--ink); }
+.cal-modal-body   { display:flex;flex-direction:column;gap:12px;margin-bottom:24px; }
+.popup-row        { display:flex;gap:12px;align-items:center; }
+.popup-label      { font-size:13px;color:var(--muted);font-weight:600;width:60px;flex-shrink:0; }
+.popup-val        { font-size:14.5px;font-weight:500; }
+
+/* ================================================================
+   DISPONIBILITÉS  (/medecin/disponibilites)
+   ================================================================ */
+.dispo-wrap       { max-width:1100px;margin:0 auto;padding:28px 40px 60px; }
+.dispo-header     { display:flex;align-items:center;justify-content:space-between;
+                    margin-bottom:24px;flex-wrap:wrap;gap:12px; }
+.dispo-header h1  { font-size:28px;font-weight:500;margin:0 0 4px; }
+.dispo-header p   { color:var(--muted);margin:0; }
+.dispo-layout     { display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start; }
+.dispo-main       { display:flex;flex-direction:column;gap:18px; }
+.dispo-side       { display:flex;flex-direction:column;gap:18px; }
+.dispo-card       { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-sm); }
+.dispo-card h3    { font-size:16px;font-weight:600;margin:0 0 16px; }
+.dispo-card-head  { display:flex;align-items:center;justify-content:space-between;margin-bottom:18px; }
+.dispo-card-head h3 { margin:0; }
+.dispo-hint       { color:var(--muted);font-size:14px;margin:0 0 16px; }
+
+/* Options durée */
+.duree-options    { display:flex;gap:8px;flex-wrap:wrap; }
+.duree-opt        { border:1.5px solid var(--border);border-radius:var(--radius-md);
+                    padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;
+                    transition:.15s;display:flex;align-items:center; }
+.duree-opt:hover  { border-color:#cdd8d2; }
+.duree-opt.active { background:var(--primary-light);border-color:var(--primary);color:var(--primary); }
+.duree-opt input  { display:none; }
+
+/* Tableau des créneaux */
+.slots-table      { border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden; }
+.slots-head       { display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:0;
+                    padding:10px 14px;background:#f8f9f8;
+                    font-size:12px;font-weight:700;text-transform:uppercase;
+                    letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--border); }
+.slot-row         { display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:8px;
+                    padding:10px 14px;border-bottom:1px solid var(--border);align-items:center; }
+.slot-row:last-child { border-bottom:none; }
+.slot-select      { border:1.5px solid var(--border);border-radius:8px;
+                    padding:8px 10px;font-size:14px;font-family:inherit;
+                    color:var(--ink);background:var(--surface);width:100%; }
+.slot-time        { border:1.5px solid var(--border);border-radius:8px;
+                    padding:8px 10px;font-size:14px;font-family:inherit;width:100%; }
+.slot-select:focus,.slot-time:focus { outline:none;border-color:var(--primary); }
+.slot-del         { width:32px;height:32px;border-radius:8px;display:flex;align-items:center;
+                    justify-content:center;color:var(--danger);transition:.15s; }
+.slot-del:hover   { background:#FCEBEB; }
+
+/* Indisponibilités */
+.indisp-list      { display:flex;flex-direction:column;gap:10px; }
+.indisp-item      { border:1px solid var(--border);border-radius:var(--radius-md);
+                    padding:12px 14px; }
+.indisp-dates     { display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;
+                    margin-bottom:4px; }
+.indisp-from,.indisp-to { color:var(--ink); }
+.indisp-motif     { font-size:13px;color:var(--muted);margin-bottom:8px; }
+.indisp-del       { display:flex;align-items:center;gap:6px;font-size:13px;
+                    color:var(--danger);font-weight:500;transition:.15s; }
+.indisp-del:hover { text-decoration:underline; }
+
+/* ================================================================
+   CONSULTATION  (/medecin/rdv/{id})
+   ================================================================ */
+.consult-wrap     { max-width:1100px;margin:0 auto;padding:28px 40px 60px; }
+.consult-layout   { display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start; }
+.consult-main     { display:flex;flex-direction:column;gap:16px; }
+.consult-side     { display:flex;flex-direction:column;gap:16px; }
+.consult-card     { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-sm); }
+.consult-card h3  { font-size:16px;font-weight:600;margin:0 0 14px; }
+.consult-hint     { color:var(--muted);font-size:13.5px;margin:0 0 16px; }
+
+/* Header consultation */
+.consult-header-card { display:flex;align-items:center;justify-content:space-between;gap:20px; }
+.chc-left         { flex:1; }
+.chc-title        { font-size:26px;font-weight:500;margin:8px 0 4px; }
+.chc-date         { color:var(--muted);font-size:14.5px;margin:0; }
+.chc-avatar       { width:70px;height:70px;border-radius:50%;background:var(--primary-light);
+                    color:var(--primary);display:flex;align-items:center;justify-content:center;
+                    font-weight:700;font-size:22px;flex-shrink:0;overflow:hidden; }
+.chc-avatar img   { width:100%;height:100%;object-fit:cover; }
+
+/* Motif */
+.motif-box        { background:var(--primary-light);border-radius:var(--radius-md);
+                    padding:14px 16px;font-style:italic;color:var(--ink);font-size:15px; }
+
+/* Historique */
+.hist-consult-list { display:flex;flex-direction:column;gap:4px; }
+.hcl-item         { display:flex;align-items:center;gap:12px;padding:10px 12px;
+                    border-radius:var(--radius-md);transition:.15s; }
+.hcl-item:hover   { background:#fafcfb; }
+.hcl-faded        { opacity:.6; }
+.hcl-date         { font-size:13px;font-weight:700;color:var(--muted);flex-shrink:0;width:72px; }
+.hcl-info         { flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.hcl-spec         { font-weight:600; }
+.hcl-motif        { color:var(--muted); }
+
+/* Infos patient sidebar */
+.patient-info-list { display:flex;flex-direction:column;gap:0; }
+.pil-item         { display:flex;flex-direction:column;gap:2px;padding:10px 0;
+                    border-bottom:1px solid var(--border); }
+.pil-item:last-child { border-bottom:none; }
+.pil-label        { font-size:12px;font-weight:600;text-transform:uppercase;
+                    letter-spacing:.07em;color:var(--muted); }
+.pil-val          { font-size:14.5px;font-weight:500; }
+.pil-val a        { color:var(--primary); }
+
+/* Actions rapides */
+.quick-status     { display:flex;flex-direction:column;gap:8px; }
+.qs-btn           { justify-content:flex-start;gap:10px; }
+
+/* Recap sidebar */
+.recap-list       { display:flex;flex-direction:column; }
+.recap-row        { display:flex;justify-content:space-between;align-items:center;
+                    padding:9px 0;font-size:14px;border-bottom:1px solid var(--border); }
+.recap-row:last-child { border-bottom:none; }
+.recap-row span   { color:var(--muted); }
+.recap-row strong { color:var(--ink);font-weight:600; }
+
+/* ================================================================
+   PROFIL MÉDECIN  (/medecin/profil)
+   ================================================================ */
+.med-profil-wrap  { max-width:820px;margin:0 auto;padding:32px 40px 60px; }
+.mp-header        { display:flex;align-items:center;gap:24px;margin-bottom:28px;
+                    padding:24px;background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);box-shadow:var(--shadow-sm); }
+.mp-avatar-big    { width:80px;height:80px;border-radius:50%;flex-shrink:0;overflow:hidden; }
+.mp-avatar-big img{ width:100%;height:100%;object-fit:cover; }
+.mp-initials      { width:80px;height:80px;border-radius:50%;background:var(--primary-light);
+                    color:var(--primary);display:flex;align-items:center;justify-content:center;
+                    font-weight:700;font-size:26px; }
+.mp-name          { font-size:22px;font-weight:700;margin:0 0 4px; }
+.mp-spec          { color:var(--primary);font-weight:600;font-size:14.5px;margin:0 0 4px; }
+.mp-email         { color:var(--muted);font-size:14px;margin:0; }
+.mp-layout        { display:flex;flex-direction:column;gap:18px; }
+.mp-card          { background:var(--surface);border:1px solid var(--border);
+                    border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-sm); }
+.prc-head         { margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:16px; }
+.prc-head h2      { font-size:18px;font-weight:600;margin:0; }
+.input-disabled   { background:#fafcfb;color:var(--muted);cursor:not-allowed; }
+.field-hint       { font-size:12.5px;color:var(--muted);margin-top:4px;display:block; }
+.field-hint a     { color:var(--primary); }
+.form-actions     { display:flex;justify-content:flex-end;margin-top:6px; }
+
+.security-links   { display:flex;flex-direction:column;gap:0; }
+.sl-item          { display:flex;align-items:center;justify-content:space-between;
+                    gap:20px;padding:16px 0;border-bottom:1px solid var(--border);flex-wrap:wrap; }
+.sl-item:last-child { border-bottom:none; }
+.sl-item strong   { display:block;font-size:15px;margin-bottom:3px; }
+.sl-item p        { color:var(--muted);font-size:13.5px;margin:0; }
+
+/* ================================================================
+   RESPONSIVE — Tablette (≤ 1024px)
+   ================================================================ */
+@media (max-width: 1024px) {
+  .med-wrap        { padding:24px 20px 48px; }
+  .med-stats       { grid-template-columns:repeat(2,1fr); }
+  .med-cols        { grid-template-columns:1fr; }
+  .med-side        { display:grid;grid-template-columns:1fr 1fr; }
+
+  .agenda-wrap     { padding:20px 20px 48px; }
+  #calendar        { min-height:500px; }
+
+  .dispo-wrap      { padding:20px 20px 48px; }
+  .dispo-layout    { grid-template-columns:1fr; }
+  .dispo-side      { order:-1;display:grid;grid-template-columns:1fr 1fr; }
+
+  .consult-wrap    { padding:20px 20px 48px; }
+  .consult-layout  { grid-template-columns:1fr; }
+  .consult-side    { order:-1; }
+
+  .med-profil-wrap { padding:24px 20px 48px; }
+}
+
+/* ================================================================
+   RESPONSIVE — Mobile (≤ 768px)
+   ================================================================ */
+@media (max-width: 768px) {
+  .med-wrap        { padding:16px 16px 40px; }
+  .med-header      { flex-direction:column; }
+  .med-header-actions { width:100%; }
+  .med-header-actions .btn { flex:1;justify-content:center; }
+  .med-stats       { grid-template-columns:repeat(2,1fr);gap:10px; }
+  .mstat-val       { font-size:22px; }
+  .med-side        { grid-template-columns:1fr; }
+
+  .ncc-body        { flex-wrap:wrap; }
+  .ncc-body .btn   { width:100%;justify-content:center;margin-top:8px; }
+
+  .tl-item         { grid-template-columns:44px 16px 1fr; }
+  .tl-item::before { left:52px; }
+  .tl-time         { font-size:12px; }
+  .tlc-top         { flex-direction:column;align-items:flex-start; }
+  .tlc-actions     { flex-direction:column;align-items:flex-start;gap:8px; }
+  .tlc-actions .btn { width:100%;justify-content:center; }
+
+  .agenda-wrap     { padding:16px 16px 40px; }
+  .agenda-header   { flex-direction:column; }
+  .cal-legend      { gap:10px; }
+  #calendar        { min-height:400px; }
+
+  .dispo-wrap      { padding:16px 16px 40px; }
+  .dispo-header    { flex-direction:column; }
+  .dispo-side      { grid-template-columns:1fr; }
+  .dispo-card      { padding:18px; }
+  .slots-head      { display:none; }
+  .slot-row        { grid-template-columns:1fr 1fr 1fr 36px;gap:6px; }
+  .duree-options   { gap:6px; }
+  .duree-opt       { padding:8px 14px;font-size:13px; }
+
+  .consult-wrap    { padding:16px 16px 40px; }
+  .consult-header-card { flex-direction:column-reverse;align-items:flex-start; }
+  .chc-avatar      { display:none; }
+  .chc-title       { font-size:22px; }
+  .consult-card    { padding:18px; }
+  .quick-status    { flex-direction:row;flex-wrap:wrap; }
+  .qs-btn          { flex:1;min-width:120px;justify-content:center; }
+
+  .med-profil-wrap { padding:16px 16px 40px; }
+  .mp-header       { flex-direction:column;align-items:center;text-align:center; }
+  .mp-card         { padding:20px; }
+  .sl-item         { flex-direction:column;align-items:flex-start; }
+  .sl-item .btn    { width:100%;justify-content:center; }
+}
+
+/* ================================================================
+   RESPONSIVE — Petit mobile (≤ 480px)
+   ================================================================ */
+@media (max-width: 480px) {
+  .med-stats       { grid-template-columns:1fr 1fr; }
+  .mstat-card      { padding:12px; }
+  .mstat-val       { font-size:20px; }
+  .slot-row        { grid-template-columns:1fr 1fr 36px;gap:4px; }
+  /* Début et fin sur une ligne, sélecteur jour en bas */
+  .slot-row .slot-select { grid-column: span 2; }
+}
